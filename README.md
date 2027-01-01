@@ -65,4 +65,4 @@ Use [GitHub Issues](https://github.com/voodysan1/amnezia-care/issues) for reprod
 
 Priorities: verify diagnostic-only mode on Windows, test restore and rollback using fixtures, validate installer behavior, improve redaction and document known limitations. See [SECURITY.md](SECURITY.md) for reporting sensitive findings.
 
-Maintained by [voodysan1](https://github.com/voodysan1). Community use and contributions are welcome subject to repository licensing; no public adoption figures have been established.
+Maintained by [voodysan1](https://github.com/voodysan1). Community use and contributions are welcome under the [MIT License](LICENSE); no public adoption figures have been established.
