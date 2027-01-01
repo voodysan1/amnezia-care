@@ -1,15 +1,19 @@
-# ��祬� ChatGPT � Claude �ମ���� �१ AmneziaVPN
+# Case study: diagnosing slow AI-service connections through a VPN
 
-�� ࠡ���饬 VPN ᠩ�� ���뢠���� ��������, ������ ����ᠫ�. �஢�ઠ TCP-���� 443 �뫠 �ᯥ譮�, �� �⮣� �������筮: ��� �� ������� HTTPS, �஢��� ���䨪�⮢ � ࠡ��� �ਫ������.
+The original notes in this repository contained damaged character encoding. This replacement records what can be verified from the current tools; it does not claim that previously reported timings or performance improvements have been independently reproduced.
 
-���砫� �����७�� ������ �� IPv6, ��������, �஢��� ��뢠 ���䨪�⮢ � �ࢥ�� firewall. �������⨪� �������� ����� �������� ��稭�: Windows ���ࠢ�﫠 ������⢮ AI-������� �१ ����� `hosts` �� �������⥫�� ����, ��� DNS VPN �����頫 ��㣨� �����祭��.
+## Symptoms
 
-�� �ࠢ���� ������ �� ����� �������� �१ ���� VPN. �६���� `curl --resolve` �������� ����� `hosts` ��� �����, ��࠭�� ��� ᠩ� � �஢��� TLS. ChatGPT �⢥⨫ �� 1,65 � ����� 5,31 �, Claude - �� 0,74 � ����� 4,77 �. ��⥬ ᮧ���� १�ࢭ�� ����� � ���������஢��� 104 ��७��ࠢ�����, �⭮��騥�� � �⨬ �ࢨᠬ. ����ୠ� �஢�ઠ: ChatGPT 1,84 �, Claude 0,89 �; �訡�� �஢�ન ���䨪�⮢ ���. �� ����७�� �⤥���� ����ᮢ, �� 㭨���ᠫ�� �ண��� �ந�����⥫쭮��.
+A site may respond to a TCP connection yet have slow or failed HTTPS requests. DNS resolution, local hosts overrides, TLS and application-level behavior must be investigated separately.
 
-��ࠫ���쭮 �஢�ਫ� Ubuntu � Docker. ����䥩� `amn0` �������� ���⮬; ᠬ AmneziaWG ��室���� ����� ���⥩��� �� `awg0`. DNS �� VPS �����頫 ᮣ�����騥�� �⢥��; HTTPS �⢥砫 �����. �⢥� 403 � �ࢥ୮�� curl �� ����砫 ���� �裡. � �����쭮� DNS-䨫��� �뫨 �����஢�� �������� �஢����஢ DoH. ����� �����㦨����, �� ࠭��� ACCEPT � 楯�窠� Docker ����� ��室��� ��᫥���騥 ���짮��⥫�᪨� 䨫����. �� �ࢥ�� �ࠢ��� �� ���﫨��.
+## Investigation
 
-������ ��⠭��騪 ���� �訡�� ����஢���� � ��ࢮ� ��ப� � `pipefail`, ᫥��� ⮫쪮 �� ���⮬ � �� ����᪠� ������ �ࠧ�. ��� �������� �⤥��� ����⮬ �������⨪�. ��⠭���� �㦡� �६��� � �०��� �訡�� �஢�ન ��뢠 ���䨪�� ������� ���ࠢ����ﬨ �஢�ન, � �� ��������묨 ��稭��� ⥪�饩 ����প�. ���������� ��୥� �� ᫥��� ����� �믮������ ⮫쪮 ��⮬�, �� �� ᪠砭 SST-䠩�.
+1. Collect Windows network adapters, routes, DNS, proxy settings and TLS-related configuration in diagnostic mode.
+2. Compare HTTPS probes with system resolution and, when available, DNS answers from the VPN adapter.
+3. Inspect matching local hosts overrides; do not assume DNS or VPN configuration is the cause without evidence.
+4. On an authorized Linux host, inspect network interfaces, route tables, firewall rule order and relevant Docker containers.
+5. Keep reports local; redact identifying network information before reporting a bug.
 
-Amnezia Care ������� ����室��� �஢�ન ��⮬���᪨, ��ࠢ��� ⮫쪮 �஢�७�� ������ � ��࠭�� �⪠�. �� �� ���頥� 㭨���ᠫ쭮 ��ࠢ��� ���, ��।����� ���� ��� ��।����� ᪮���� ���짮��⥫��: �� �⤥��� �����. ��஫�, ���� � ���� �⥢� ����� � ���ᠭ�� ����������.
+The Windows script includes a restricted hosts repair path, backup and rollback. This path and the installer require further validation before a stable release. A successful HTTPS probe is not a guarantee of application availability or subscriber throughput.
 
-
+See the README for safe usage. Historical source notes remain in Git history.
