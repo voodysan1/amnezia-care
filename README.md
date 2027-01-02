@@ -59,6 +59,11 @@ This collects local host, routing, firewall and optional Docker information with
 - `CASE-STUDY.md` — prior troubleshooting context.
 - `PROMPT.md` — development notes.
 
+
+## Static checks
+
+Run `python3 tests/check-launchers.py` from the repository root (Python 3, no dependencies). This verifies that default launch paths select diagnostics and that the embedded launcher matches the standalone launcher. It does not execute the installer, connect to a server, or validate Windows runtime behavior.
+
 ## Contributing / Вклад в проект
 
 Use [GitHub Issues](https://github.com/voodysan1/amnezia-care/issues) for reproducible bugs and suggestions. Include OS version, relevant tool versions, steps, expected behavior and redacted output. Never post credentials, tokens, private keys, VPN configurations, personal information or raw reports.
