@@ -38,7 +38,7 @@ To restore a backup produced by the tool, run from an administrator PowerShell a
 .\Care.ps1 -Restore "$env:LOCALAPPDATA\AmneziaCare\backups\hosts-ID.backup"
 ```
 
-The installer and Start.cmd may start the tool without diagnostic-only mode. Avoid them until their behavior is verified.
+The Start.cmd launcher and the installer now explicitly request diagnostic-only mode, not hosts repair. The installer remains experimental and requires full Windows validation before routine use.
 
 ## Optional Linux checks
 
@@ -54,7 +54,7 @@ This collects local host, routing, firewall and optional Docker information with
 
 - `Care.ps1` — Windows collector and limited hosts repair/restore.
 - `Install-AmneziaCare.ps1` — experimental installer.
-- `Start.cmd` — Windows launcher.
+- `Start.cmd` — Windows launcher (diagnostic-only).
 - `server-check.sh` — Ubuntu/Docker collector.
 - `CASE-STUDY.md` — prior troubleshooting context.
 - `PROMPT.md` — development notes.
